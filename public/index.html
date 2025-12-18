@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Простой чат</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      #messages {
+        border: 1px solid #ccc;
+        height: 200px;
+        padding: 10px;
+        overflow-y: auto;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Simple chat</h1>
+
+    <div id="messages"></div>
+
+    <input type="text" id="messageInput" placeholder="Enter your message" />
+    <button id="sendBtn">Send Message</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+      const socket = io()
+
+      const input = document.getElementById('messageInput')
+      const button = document.getElementById('sendBtn')
+      const messagesDiv = document.getElementById('messages')
+
+      button.addEventListener('click', () => {
+        const message = input.value
+        if (message.trim() !== '') {
+          socket.emit('chatMessage', message)
+          input.value = ''
+        }
+      })
+
+      socket.on('messageReceived', (msg) => {
+        const p = document.createElement('p')
+        p.textContent = msg
+        messagesDiv.appendChild(p)
+      })
+    </script>
+  </body>
+</html>
